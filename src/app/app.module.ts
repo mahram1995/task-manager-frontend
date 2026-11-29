@@ -14,12 +14,16 @@ import { LoaderOverlayService } from "./core/services/loader.overlay.service";
 import { CommonService } from "./core/services/common.service";
 import { NotificationService } from "./core/services/notification.service";
 import { MessageService } from "primeng/api";
+import { DropdownModule } from "primeng/dropdown";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
   declarations: [AppComponent, SidebarComponent, NavbarComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
+  
+  
     HttpClientModule,
     AppRoutingModule,
   ],

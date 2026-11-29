@@ -1,37 +1,59 @@
-<div class="page">
-    <div class="toolbar">
-        <div>
-        </div><button pButton label="New Task" icon="pi pi-plus" (click)="create()"></button>
-    </div>
-    <div class="stats" style="margin-bottom:1rem">
-        <div class="stat"><input pInputText placeholder="Search task name" [(ngModel)]="filters.q"
-                (keyup.enter)="search()"></div>
-        <div class="stat"><input pInputText placeholder="Client" [(ngModel)]="filters.client" (keyup.enter)="search()">
+<div class="page ">
+    <div class="stats" style="margin-bottom:20px ; height: 25px ; padding-right: 13px;">
+        <div class="stat">
+           <select [(ngModel)]="filters.sprintNo">
+                <option *ngFor="let item of sprintOptions" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
         </div>
-        <div class="stat"><select [(ngModel)]="filters.priority">
-                <option value="">All priorities</option>
-                <option>LOW</option>
-                <option>NORMAL</option>
-                <option>HIGH</option>
-                <option>CRITICAL</option>
-            </select></div>
-        <div class="stat"><select [(ngModel)]="filters.devStatus">
-                <option value="">All development status</option>
-                <option value="PENDING">Pending</option>
-                <option value="IN_PROGRESS">In Progress</option>
-                <option value="ON_HOLD">On Hold</option>
-                <option value="COMPLETED">Completed</option>
-            </select></div>
-        <div class="stat"><select [(ngModel)]="filters.deliveryStatus">
-                <option value="">All delivery status</option>
-                <option>PENDING</option>
-                <option>DELIVERED</option>
-                <option>DELAYED</option>
-            </select></div><button pButton label="Filter" (click)="search()"></button>
+        <div class="stat"><input pInputText placeholder="task name" [(ngModel)]="filters.taskName"></div>
+
+
+        <div class="stat"><input pInputText placeholder="developer" [(ngModel)]="filters.developer"></div>
+        <div class="stat"><input pInputText placeholder="Suport MITS" [(ngModel)]="filters.supportMits"></div>
+        <div class="stat"><input pInputText placeholder="Internal MITS" [(ngModel)]="filters.internalMits"> </div>
+        <div class="stat">
+            <select [(ngModel)]="filters.client">
+                <option *ngFor="let item of clientOptions" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
+        </div>
+
+        <div class="stat">
+            <select [(ngModel)]="filters.priority">
+                <option *ngFor="let item of priorityOptions" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
+        </div>
+
+        <div class="stat">
+            <select [(ngModel)]="filters.devStatus">
+                <option *ngFor="let item of devStatusOptions" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
+        </div>
+
+        <div class="stat">
+            <select [(ngModel)]="filters.deliveryStatus">
+                <option *ngFor="let item of deliveryStatusOptions" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
+        </div>
+        <div class="stat button-group">
+            <button pButton label="Filter" (click)="search()"></button>
+            <button pButton label="Add" (click)="create()"></button>
+            <button pButton label="Refresh" (click)="refresh()"></button>
+        </div>
     </div>
+
     <p-table [value]="rows" [tableStyle]="{'min-width':'65rem'}"><ng-template pTemplate="header">
             <tr>
-                <th style="width: 300px;">Task</th>
+                <th style="min-width: 350px;">Task</th>
                 <th>Client</th>
                 <th style="width: 60px;">Internal MITS</th>
                 <th style="width: 60px;">Extarnla MITS</th>
@@ -45,34 +67,34 @@
                 <th>Delivery Status</th>
                 <th>Point</th>
                 <th>Expected delivery</th>
-                <th style="width:90px;">Actions</th>
+                <th style="width:50px;">View</th>
             </tr>
         </ng-template><ng-template pTemplate="body" let-t>
             <tr>
                 <td>{{t.taskName}}</td>
-                <td>{{t.client}}</td>
+                <td style="text-align: center;">{{t.client}}</td>
                 <td></td>
                 <td></td>
-                <td>{{t.priority}}</td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td style="text-align: center;">{{t.priority}}</td>
                 <td></td>
                 <td></td>
                 <td></td>
-                <td>{{t.devStatus}}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="text-align: center;">{{t.devStatus}}</td>
                 <td>{{t.deliveryStatus}}</td>
                 <td>{{t.expectedDeliveryDate||'—'}}</td>
                 <td>
                     <div class="actions">
                         <button pButton icon="pi pi-eye" size="small" severity="primary" pTooltip="View"
                             (click)="details(t)"></button>
-                        <button pButton icon="pi pi-pencil" size="small" severity="secondary" pTooltip="Edit"
+                        <!-- <button pButton icon="pi pi-pencil" size="small" severity="secondary" pTooltip="Edit"
                             (click)="edit(t)"></button>
                         <button pButton icon="pi pi-comments" size="small" severity="info" pTooltip="Notes"
                             (click)="notes(t)"></button>
                         <button pButton icon="pi pi-trash" size="small" severity="danger" pTooltip="Delete"
-                            (click)="remove(t)"></button>
+                            (click)="remove(t)"></button> -->
                     </div>
                 </td>
             </tr>

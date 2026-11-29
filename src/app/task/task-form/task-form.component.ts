@@ -7,12 +7,19 @@ import { FormBaseComponent } from "../../core/base-component/form.base.component
 import { CommonService } from "../../core/services/common.service";
 import { Location } from "@angular/common";
 import { NotificationService } from "../../core/services/notification.service";
+import { TASK_LIST_DATA } from "../service/task.domain";
 @Component({
   selector: "app-task-form",
   templateUrl: "./task-form.component.html",
   styleUrls: ["./task-form.component.css"],
 })
 export class TaskFormComponent extends FormBaseComponent implements OnInit {
+  clientOptions = TASK_LIST_DATA.CLIENT;
+  priorityOptions = TASK_LIST_DATA.PRIORITY;
+  sprintOptions = TASK_LIST_DATA.SPRINT_LIST;
+  devStatusOptions = TASK_LIST_DATA.DEV_STATUS;
+  deliveryStatusOptions = TASK_LIST_DATA.DELIVERY_STATUS;
+  developerOptions = TASK_LIST_DATA.DEVELOPER;
   required_field: any = {
     bankCode: "Bank Code",
     bankName: "Bank Name",
@@ -36,20 +43,29 @@ export class TaskFormComponent extends FormBaseComponent implements OnInit {
     this.preparedTaskForm(new TaskPayload());
   }
 
-  preparedTaskForm(data: TaskPayload) {
+  preparedTaskForm(data?: TaskPayload): void {
     this.taskForm = this.fb.group({
-      taskName: ["", [Validators.required, Validators.maxLength(200)]],
-      description: [""],
-      client: [""],
-      devStatus: ["PENDING"],
-      expectedDeliveryDate: [""],
-      deliveryDate: [""],
-      expectedStartDate: [""],
-      actualStartDate: [""],
-      expectedEndDate: [""],
-      actualEndDate: [""],
-      priority: ["NORMAL"],
-      deliveryStatus: ["PENDING"],
+      id: [data?.id ?? null],
+      // Basic Information
+      taskName: [
+        data?.taskName ?? "",
+        [Validators.required, Validators.maxLength(200)],
+      ],
+      description: [data?.description ?? ""],
+      client: [data?.client ?? null],
+      supportMits: [data?.supportMits ?? null],
+      internalMits: [data?.internalMits ?? null],
+      devStatus: [data?.devStatus ?? "PENDING"],
+      priority: [data?.priority ?? "NORMAL"],
+      // Delivery Information
+      deliveryStatus: [data?.deliveryStatus ?? "PENDING"],
+      // Schedule Information
+      expectedStartDate: [data?.expectedStartDate ?? null],
+      actualStartDate: [data?.actualStartDate ?? null],
+      expectedEndDate: [data?.expectedEndDate ?? null],
+      actualEndDate: [data?.actualEndDate ?? null],
+      expectedDeliveryDate: [data?.expectedDeliveryDate ?? null],
+      deliveryDate: [data?.deliveryDate ?? null],
     });
   }
 

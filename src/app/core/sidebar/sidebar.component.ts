@@ -15,7 +15,7 @@ interface MenuItem {
   styleUrl: "./sidebar.component.css",
 })
 export class SidebarComponent {
-  @Input() visible = true;
+  @Input() visible = false;
 
   expandedMenu: string | null = null;
 
@@ -34,16 +34,17 @@ export class SidebarComponent {
           icon: "circle-fill",
           route: "/tasks",
         },
+         {
+          label: "Sprint Task",
+          icon: "circle-fill",
+          route: "/tasks",
+        },
         {
           label: "My Tasks",
           icon: "circle-fill",
           route: "/tasks/my-tasks",
         },
-        {
-          label: "Create Task",
-          icon: "circle-fill",
-          route: "/tasks/create",
-        },
+        
       ],
     },
     {
@@ -116,6 +117,11 @@ export class SidebarComponent {
           label: "Configuration",
           icon: "circle-fill",
           route: "/settings/configuration",
+        },
+         {
+          label: "Sprint",
+          icon: "circle-fill",
+          route: "/settings/sprint",
         },
       ],
     },

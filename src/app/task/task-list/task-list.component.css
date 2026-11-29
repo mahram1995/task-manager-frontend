@@ -3,39 +3,44 @@
 }
 .stat {
   display: flex;
+ 
   align-items: center;
 }
 .stat input,
 .stat select {
+   font-size: 12px;
   width: 100%;
-  padding: 0.65rem;
+  height: 30px;
+  
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background: white;
 }
-tr,th{
-  font-size: 14px;
+tr,
+th {
+  font-size: 11px;
 }
-
 
 :host ::ng-deep .p-datatable table {
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+:host ::ng-deep .p-datatable th {
+  background-color: #c1daf8;
+  border: 1px solid #a4a5a5 !important;
 }
 
-:host ::ng-deep .p-datatable th,
 :host ::ng-deep .p-datatable td {
-    border: 1px solid #dee2e6 !important;
+  border: 1px solid #babbbd !important;
 }
-
 
 p-table td span:last-child {
   color: #475569;
 }
-p-table  tr:nth-child(odd) {
-    background-color: #ffffff;
+p-table tr:nth-child(odd) {
+  background-color: #ffffff;
 }
 
-p-table  tr:nth-child(even) {
-    background-color: #eaeff5;
+p-table tr:nth-child(even) {
+  background-color: #eaeff5;
 }

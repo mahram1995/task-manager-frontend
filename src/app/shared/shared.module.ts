@@ -4,6 +4,9 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ButtonModule } from "primeng/button";
 import { InputTextModule } from "primeng/inputtext";
 import { TableModule } from "primeng/table";
+import { DropdownModule } from "primeng/dropdown";
+import { DialogModule } from 'primeng/dialog';
+import { SelectButtonModule } from 'primeng/selectbutton';
 @NgModule({
   imports: [
     CommonModule,
@@ -12,6 +15,11 @@ import { TableModule } from "primeng/table";
     ButtonModule,
     InputTextModule,
     TableModule,
+    DropdownModule,
+    FormsModule,
+    DialogModule,
+    SelectButtonModule
+    
   ],
   exports: [
     CommonModule,
@@ -20,6 +28,11 @@ import { TableModule } from "primeng/table";
     ButtonModule,
     InputTextModule,
     TableModule,
+    DropdownModule,
+    FormsModule,
+   
+    DialogModule,
+    SelectButtonModule
   ],
 })
 export class SharedModule {}

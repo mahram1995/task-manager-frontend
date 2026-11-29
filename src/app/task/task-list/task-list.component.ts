@@ -2,20 +2,30 @@ import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { Task } from "../../core/models";
 import { TaskService } from "../service/task.service";
+import { TASK_LIST_DATA } from "../service/task.domain";
 @Component({
   selector: "app-task-list",
   templateUrl: "./task-list.component.html",
   styleUrls: ["./task-list.component.css"],
 })
 export class TaskListComponent implements OnInit {
+  clientOptions = TASK_LIST_DATA.CLIENT;
+  priorityOptions = TASK_LIST_DATA.PRIORITY;
+  sprintOptions = TASK_LIST_DATA.SPRINT_LIST;
+  devStatusOptions = TASK_LIST_DATA.DEV_STATUS;
+  deliveryStatusOptions = TASK_LIST_DATA.DELIVERY_STATUS;
   rows: Task[] = [];
   total = 0;
   totalPages = 1;
   page = 0;
   size = 10;
   filters: any = {
-    q: "",
+    taskName: "",
     client: "",
+    sprintNo: "",
+    developer: "",
+    supportMits: "",
+    internalMits: "",
     priority: "",
     devStatus: "",
     deliveryStatus: "",
@@ -33,7 +43,6 @@ export class TaskListComponent implements OnInit {
   fetchTask(urlSearchMap: any) {
     this.urlSearchMap.set("size", this.size);
     this.urlSearchMap.set("sort", "createDate,desc");
-    this.urlSearchMap.set("filters", this.filters);
     this.taskService.fetchTask(this.urlSearchMap).subscribe((data) => {
       this.rows = data.content;
       this.totalPages = data.totalElements;
@@ -41,8 +50,28 @@ export class TaskListComponent implements OnInit {
     });
   }
 
+  refresh() {
+    this.filters = {
+      taskName: "",
+      client: "",
+      sprintNo: "",
+      developer: "",
+      supportMits: "",
+      internalMits: "",
+      priority: "",
+      devStatus: "",
+      deliveryStatus: "",
+    };
+    this.fetchTask(null);
+  }
+
   search() {
     this.page = 0;
+    Object.entries(this.filters).forEach(([key, value]) => {
+      if (value !== null && value !== undefined && value !== "") {
+        this.urlSearchMap.set(key, value as string);
+      }
+    });
     this.fetchTask(null);
   }
   edit(t: Task) {

@@ -7,3 +7,15 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
 }
+
+
+.form-label{
+  color: rgb(0, 155, 167);
+  padding-bottom: 0px !important;
+  margin-bottom: 0px;
+}
+
+.input-text{
+  height: 35px !important;
+  border: 1px solid rgb(148, 145, 145);
+}

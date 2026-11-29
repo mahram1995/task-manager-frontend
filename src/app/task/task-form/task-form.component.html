@@ -1,41 +1,134 @@
-<div class="page">
+<div class="page" style="padding-left: 20px; padding-right: 20px;">
     <div class="toolbar">
-        <h2>{{id?'Edit':'Create'}} Task</h2><button pButton label="Back" severity="secondary"
+        <h3>{{id?'Edit':'Create New'}} Task</h3><button pButton label="Back" severity="secondary"
             (click)="cancel()"></button>
     </div>
-    <form [formGroup]="taskForm" (ngSubmit)="save()" class="form-grid">
-        <div class="field"><label>Task name *</label><input pInputText formControlName="taskName"><small
-                *ngIf="taskForm.controls.taskName.touched&&taskForm.controls.taskName.invalid">Task name is required (max 200
-                characters).</small></div>
-        <div class="field"><label>Client</label><input pInputText formControlName="client"></div>
-        <div class="field full"><label>Description</label><textarea rows="3" formControlName="description"></textarea>
+    <form [formGroup]="taskForm" (ngSubmit)="save()">
+        <div class="row" style="margin-bottom: 15px;">
+            <div class="col-md-12">
+                <label class="form-label">Task name *</label>
+                <input pInputText formControlName="taskName" class="w-100 input-text">
+                <small class="text-danger"
+                    *ngIf="taskForm.controls.taskName.touched && taskForm.controls.taskName.invalid">
+                    Task name is required (max 400 characters).
+                </small>
+            </div>
         </div>
-        <div class="field"><label>Development status</label><select formControlName="devStatus">
-                <option value="PENDING">Pending</option>
-                <option value="IN_PROGRESS">In Progress</option>
-                <option value="ON_HOLD">On Hold</option>
-                <option value="COMPLETED">Completed</option>
-            </select></div>
-        <div class="field"><label>Priority</label><select formControlName="priority">
-                <option value="LOW">Low</option>
-                <option value="NORMAL">Normal</option>
-                <option value="HIGH">High</option>
-                <option value="CRITICAL">Critical</option>
-            </select></div>
-        <div class="field"><label>Delivery status</label><select formControlName="deliveryStatus">
-                <option value="PENDING">Pending</option>
-                <option value="DELIVERED">Delivered</option>
-                <option value="DELAYED">Delayed</option>
-            </select></div>
-        <div class="field"><label>Expected delivery date</label><input type="date"
-                formControlName="expectedDeliveryDate"></div>
-        <div class="field"><label>Actual delivery date</label><input type="date" formControlName="deliveryDate"></div>
-        <div class="field"><label>Expected start date</label><input type="date" formControlName="expectedStartDate">
+
+        <div class="row" style="margin-bottom: 15px;">
+            <div class="col-md-3">
+                <label class="form-label">Sprint No</label>
+                 <select formControlName="sprintNo" class="form-select">
+                    <option *ngFor="let item of sprintOptions" [value]="item.value">
+                        {{ item.label }}
+                    </option>
+
+                </select>
+               
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Assign To</label>
+                <select formControlName="developer" class="form-select">
+                    <option *ngFor="let item of developerOptions" [value]="item.value">
+                        {{ item.label }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Support MITS </label>
+                <input pInputText formControlName="supportMits" class="w-100 input-text">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Internal MITS </label>
+                <input pInputText formControlName="supportMits" class=" input-text w-100">
+            </div>
         </div>
-        <div class="field"><label>Actual start date</label><input type="date" formControlName="actualStartDate"></div>
-        <div class="field"><label>Expected end date</label><input type="date" formControlName="expectedEndDate"></div>
-        <div class="field"><label>Actual end date</label><input type="date" formControlName="actualEndDate"></div>
-        <div class="actions full"><button pButton type="submit" label="Save Task"></button><button pButton type="button"
-                label="Cancel" severity="secondary" (click)="cancel()"></button></div>
+
+
+        <div class="row g-3">
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Client</label>
+                <select formControlName="client" class="form-select">
+                    <option *ngFor="let item of clientOptions" [value]="item.value">
+                        {{ item.label }}
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <label class="form-label">Development status</label>
+                <select formControlName="devStatus" class="form-select">
+                    <option *ngFor="let item of devStatusOptions" [value]="item.value">
+                        {{ item.label }}
+                    </option>
+
+                </select>
+
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Priority</label>
+                <select formControlName="priority" class="form-select">
+                    <option value="LOW">Low</option>
+                    <option value="NORMAL">Normal</option>
+                    <option value="HIGH">High</option>
+                    <option value="CRITICAL">Critical</option>
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Delivery status</label>
+                <select formControlName="deliveryStatus" class="form-select">
+                    <option value="PENDING">Pending</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="DELAYED">Delayed</option>
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Expected delivery date</label>
+                <input type="date" formControlName="expectedDeliveryDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Actual delivery date</label>
+                <input type="date" formControlName="deliveryDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Expected start date</label>
+                <input type="date" formControlName="expectedStartDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Actual start date</label>
+                <input type="date" formControlName="actualStartDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Expected end date</label>
+                <input type="date" formControlName="expectedEndDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Actual end date</label>
+                <input type="date" formControlName="actualEndDate" class="form-control">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea rows="3" formControlName="description" class="form-control"></textarea>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <button pButton type="submit" label="Save Task"></button>
+                <button pButton type="button" label="Cancel" severity="secondary" (click)="cancel()"></button>
+            </div>
+
+        </div>
+
     </form>
 </div>

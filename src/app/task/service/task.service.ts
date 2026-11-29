@@ -15,9 +15,9 @@ const FETCH_TASK_BY_ID = BASE_URL + "api/tasks/get/{taskId}";
 const DELETE_TASK_BY_ID = BASE_URL + "api/tasks/delete/{taskId}";
 const CREATE_TASK = BASE_URL + "api/tasks/create";
 const UPDATE_TASK = BASE_URL + "api/tasks/update";
-const FETCH_NOTES_BY_TASK_ID = BASE_URL + "api/tasks/get-notes/{taskId}";
-const CREATE_NOTE = BASE_URL + "api/tasks/create-note";
-const UPDATE_NOTE = BASE_URL + "api/tasks/update-note";
+const FETCH_NOTES_BY_TASK_ID = BASE_URL + "api/tasks-notes/get-notes/{taskId}";
+const CREATE_NOTE = BASE_URL + "api/tasks-notes/create";
+const UPDATE_NOTE = BASE_URL + "api/tasks-notes/update";
 @Injectable({ providedIn: "root" })
 export class TaskService extends BaseService {
   constructor(

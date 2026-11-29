@@ -34,9 +34,12 @@ export class Task {
 }
 
 export class TaskPayload {
+  id: string;
   taskName: string;
   description: string;
   client: string;
+  internalMits: string;
+  supportMits: string;
   devStatus: DevStatus;
   expectedDeliveryDate: string | null;
   deliveryDate: string | null;

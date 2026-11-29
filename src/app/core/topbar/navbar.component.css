@@ -1,6 +1,7 @@
 .navbar {
   position: fixed;
   top: 0;
+
   left: 0;
   right: 0;
   height: 40px;
@@ -84,10 +85,10 @@
   border: none;
   background: transparent;
   color: #ffffff;
-  font-size: 25px;
+  font-size: 22px;
   margin-left: 5px;
   cursor: pointer;
-  padding: 5px 8px;
+  padding: 0px 8px;
   border-radius: 5px;
 }
 
