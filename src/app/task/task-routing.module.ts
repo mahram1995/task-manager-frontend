@@ -6,6 +6,8 @@ import { TaskFormComponent } from "./task-form/task-form.component";
 import { TaskDetailsComponent } from "./task-details/task-details.component";
 import { TaskNoteComponent } from "./task-note/task-note.component";
 import { AuthGuard } from "../core/guards/auth.guard";
+import { UserListComponent } from "./user/user-list/user-list.component";
+import { UserDetailsComponent } from "./user/user-details/user-details.component";
 const routes: Routes = [
   { path: "dashboard", component: DashboardComponent, canActivate: [AuthGuard]},
   { path: "tasks", component: TaskListComponent ,canActivate: [AuthGuard]},
@@ -13,6 +15,8 @@ const routes: Routes = [
   { path: "tasks/edit/:taskId", component: TaskFormComponent ,canActivate: [AuthGuard]},
   { path: "tasks/details/:taskId", component: TaskDetailsComponent,canActivate: [AuthGuard] },
   { path: "tasks/notes/:taskId", component: TaskNoteComponent ,canActivate: [AuthGuard]},
+  { path: "user/list", component: UserListComponent ,canActivate: [AuthGuard]},
+  { path: "user/details/:userId", component: UserDetailsComponent, canActivate: [AuthGuard] },
 ];
 @NgModule({ imports: [RouterModule.forChild(routes)], exports: [RouterModule] })
 export class TaskRoutingModule {}

@@ -20,8 +20,7 @@ import { AuthService } from "../services/auth.service";
  * Redirects users to the login page when the token is missing,
  * expired, or rejected by the backend (HTTP 401).
  *
- * Public authentication APIs such as login and registration
- * are excluded from token validation.
+ * Login and token-based password-reset APIs are excluded from token validation.
  */
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -37,7 +36,7 @@ export class AuthInterceptor implements HttpInterceptor {
     // Public APIs should not require authentication
     const isPublicUrl =
       req.url.includes("/api/auth/login") ||
-      req.url.includes("/api/auth/register");
+      req.url.endsWith("/api/auth/password-reset");
 
     if (isPublicUrl) {
       return next.handle(req);

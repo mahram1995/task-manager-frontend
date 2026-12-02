@@ -3,6 +3,38 @@ export interface SelectOption {
   value: string;
 }
 
+export class UserInfo {
+  id?: number;
+  userName!: string;
+  password?: string;
+  category!: UserCategory;
+  email!: string;
+  mobileNo!: string;
+  userPhoto?: File | string | null;
+  userPhotoName?: string | null;
+  userPhotoUrl?: string;
+  active?: boolean;
+}
+
+export type UserPayload = Omit<UserInfo, "userPhoto"> & {
+  userPhoto: string | null;
+};
+
+export enum UserCategory {
+  SCRUM_MASTER = 'SCRUM MASTER',
+  TEAM_MEMBER = 'TEAM MEMBER',
+  PRODUCT_OWNER = 'PRODUCT OWNER',
+  VIEWER = 'VIEWER'
+}
+
+export const USER_CATEGORY: SelectOption[] = [
+  { label: "Select user type", value: "" },
+  { label: "SCRUM_MASTER", value: "SCRUM_MASTER" },
+  { label: "TEAM_MEMBER", value: "TEAM_MEMBER" },
+  { label: "PRODUCT_OWNER", value: "PRODUCT_OWNER" },
+  { label: "VIEWER", value: "VIEWER" }
+];
+
 export const TASK_LIST_DATA = {
   CLIENT: [
     { label: "All Client", value: "" },

@@ -16,11 +16,13 @@ export class AuthService {
       .post<{
         token: string;
         userName: string;
+        mustChangePassword: boolean;
       }>(`${API}/auth/login`, { userName, password })
       .pipe(
         tap((r) => {
           localStorage.setItem("jwt", r.token);
           localStorage.setItem("userName", r.userName);
+          localStorage.setItem("mustChangePassword", String(r.mustChangePassword));
         }),
       );
   }
@@ -28,6 +30,11 @@ export class AuthService {
   logout() {
     localStorage.removeItem("jwt");
     localStorage.removeItem("userName");
+    localStorage.removeItem("mustChangePassword");
+  }
+
+  completeTemporaryPasswordChange(): void {
+    localStorage.setItem("mustChangePassword", "false");
   }
 
   get token(): string | null {
@@ -36,6 +43,14 @@ export class AuthService {
 
   get loggedIn(): boolean {
     return !!this.token;
+  }
+
+  get userName(): string | null {
+    return localStorage.getItem("userName");
+  }
+
+  get mustChangePassword(): boolean {
+    return localStorage.getItem("mustChangePassword") === "true";
   }
 
   isTokenValid(): boolean {

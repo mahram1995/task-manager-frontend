@@ -45,7 +45,11 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.auth.isTokenValid()) {
-      this.router.navigateByUrl(this.routeHistory.getLastRoute());
+      this.router.navigateByUrl(
+        this.auth.mustChangePassword
+          ? "/login/change-password"
+          : this.routeHistory.getLastRoute(),
+      );
     }
   }
 
@@ -63,6 +67,11 @@ export class LoginComponent implements OnInit {
       .login(this.form.value.userName!, this.form.value.password!)
       .subscribe({
         next: () => {
+          if (this.auth.mustChangePassword) {
+            this.router.navigateByUrl("/login/change-password");
+            return;
+          }
+
           const lastRoute =
             sessionStorage.getItem("lastVisitedRoute") || "/dashboard";
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { Task } from "../../core/models";
 import { TaskService } from "../service/task.service";
@@ -8,7 +8,7 @@ import { TASK_LIST_DATA } from "../service/task.domain";
   templateUrl: "./task-list.component.html",
   styleUrls: ["./task-list.component.css"],
 })
-export class TaskListComponent implements OnInit {
+export class TaskListComponent implements OnInit, OnDestroy {
   clientOptions = TASK_LIST_DATA.CLIENT;
   priorityOptions = TASK_LIST_DATA.PRIORITY;
   sprintOptions = TASK_LIST_DATA.SPRINT_LIST;
@@ -30,6 +30,7 @@ export class TaskListComponent implements OnInit {
     devStatus: "",
     deliveryStatus: "",
   };
+  private refreshInterval: any;
 
   urlSearchMap: Map<string, any> = new Map();
   constructor(
@@ -38,6 +39,15 @@ export class TaskListComponent implements OnInit {
   ) {}
   ngOnInit() {
     this.fetchTask(null);
+    this.refreshInterval = setInterval(() => {
+      this.fetchTask(null);
+    }, 15000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.refreshInterval) {
+      clearInterval(this.refreshInterval);
+    }
   }
 
   fetchTask(urlSearchMap: any) {
@@ -45,7 +55,7 @@ export class TaskListComponent implements OnInit {
     this.urlSearchMap.set("sort", "createDate,desc");
     this.taskService.fetchTask(this.urlSearchMap).subscribe((data) => {
       this.rows = data.content;
-      this.totalPages = data.totalElements;
+      this.total = data.totalElements;
       this.totalPages = data.totalPages;
     });
   }

@@ -1,16 +1,15 @@
 .navbar {
   position: fixed;
   top: 0;
-
   left: 0;
   right: 0;
-  height: 40px;
-  background: #4c5ef8;
+  padding: 2px 2px;
+  background: #02692d;
   display: flex;
   color: white;
   align-items: center;
   justify-content: space-between;
-  z-index: 1000;
+  z-index:1000;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
@@ -45,7 +44,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 9px 16px;
+  padding: 9px 14px;
   margin-right: 5px;
   background: #353535;
   color: #ffffff;
@@ -63,7 +62,7 @@
 
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 14px;
+    padding: 0 0px;
   }
 
   .app-name {

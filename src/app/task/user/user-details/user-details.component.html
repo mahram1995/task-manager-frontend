@@ -1,0 +1,88 @@
+<div class="page" *ngIf="user as userInfo">
+    <div class="page-heading">
+        <h2>User Details</h2>
+        <div class="header-actions">
+            <button pButton type="button" label="Password Reset" icon="pi pi-key" severity="info"
+                (click)="sendPasswordReset()"></button>
+            <ng-container *ngIf="canManageUser">
+                <button pButton type="button" [label]="userInfo.active ? 'Disable' : 'Activate'"
+                    [icon]="userInfo.active ? 'pi pi-ban' : 'pi pi-check'"
+                    [severity]="userInfo.active ? 'danger' : 'success'" (click)="toggleActive()"></button>
+            </ng-container>
+            <button pButton type="button" label="Back to Users" icon="pi pi-arrow-left" severity="secondary"
+                (click)="back()"></button>
+        </div>
+    </div>
+
+    <div class="user-layout">
+        <section class="user-data">
+
+
+            <table class="details-table">
+                <tbody>
+                    <tr>
+                        <td><b>User Name</b><span class="colon">:</span><span>{{ userInfo.userName || '—' }}</span></td>
+                        <td><b>User Type</b><span class="colon">:</span><span>{{ userInfo.category || '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>Email</b><span class="colon">:</span><span>{{ userInfo.email || '—' }}</span></td>
+                        <td><b>Mobile Number</b><span class="colon">:</span><span>{{ userInfo.mobileNo || '—' }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><b>Status</b><span class="colon">:</span><span class="status-badge"
+                                [class.status-inactive]="!userInfo.active">
+                                {{ userInfo.active ? 'Active' : 'Disabled' }}
+                            </span></td>
+                        <td><b>Photo File</b><span class="colon">:</span><span>{{ userInfo.userPhotoName || '—'
+                                }}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="status-note">Status changes are for display only and do not prevent login.</p>
+        </section>
+
+        <aside class="user-photo-panel">
+            <img *ngIf="userInfo.userPhotoUrl" [src]="userInfo.userPhotoUrl" [alt]="userInfo.userName + ' photo'"
+                class="user-photo">
+            <div *ngIf="!userInfo.userPhotoUrl" class="user-photo-placeholder">No photo</div>
+        </aside>
+    </div>
+</div>
+
+<p-dialog header="Set Temporary Password" [(visible)]="resetDialogVisible" [modal]="true"
+    [draggable]="false" [resizable]="false" [style]="{ width: 'min(28rem, 92vw)' }">
+    <form [formGroup]="temporaryPasswordForm" (ngSubmit)="setTemporaryPassword()" class="temporary-password-form">
+        <label for="temporaryPassword">Temporary password</label>
+        <input id="temporaryPassword" pInputText type="password" formControlName="temporaryPassword"
+            autocomplete="new-password">
+        <small class="form-error"
+            *ngIf="temporaryPasswordForm.controls.temporaryPassword.touched && temporaryPasswordForm.controls.temporaryPassword.hasError('required')">
+            Temporary password is required.
+        </small>
+        <small class="form-error"
+            *ngIf="temporaryPasswordForm.controls.temporaryPassword.touched && temporaryPasswordForm.controls.temporaryPassword.hasError('minlength')">
+            Password must be at least 8 characters.
+        </small>
+
+        <label for="resetReason">Reset reason</label>
+        <textarea id="resetReason" rows="3" maxlength="500" formControlName="reason"></textarea>
+        <small class="form-error"
+            *ngIf="temporaryPasswordForm.controls.reason.touched && temporaryPasswordForm.controls.reason.invalid">
+            Enter a reason (up to 500 characters).
+        </small>
+
+        <div class="dialog-actions">
+            <button pButton type="button" label="Cancel" severity="secondary"
+                (click)="resetDialogVisible = false"></button>
+            <button pButton type="submit" label="Set Temporary Password" icon="pi pi-check"
+                [disabled]="resetSubmitting"></button>
+        </div>
+    </form>
+</p-dialog>
+
+<div class="page" *ngIf="!user">
+    <h2>User Details</h2>
+    <p>Loading user details...</p>
+</div>

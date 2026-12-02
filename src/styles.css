@@ -9,9 +9,36 @@ body {
   color: #1f2937;
   font-family: Inter, Arial, sans-serif;
 }
-.page {
-  padding: 1rem;
+
+.p-dialog-mask {
+  backdrop-filter: blur(0.25px);
+  -webkit-backdrop-filter: blur(50px);
+  background-color: rgba(0, 0, 0, 0.45);
 }
+
+.p-dialog-header,
+.p-dialog-content,
+.p-dialog-footer {
+  background-color:WHITE !important;
+}
+.p-dialog-header{
+  padding: 10px 15px;
+}
+
+.p-dialog .p-dialog-header .p-dialog-header-close,
+.p-dialog .p-dialog-header .p-dialog-header-close:hover,
+.p-dialog .p-dialog-header .p-dialog-header-close:focus,
+.p-dialog .p-dialog-header .p-dialog-header-close:active {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+}
+
+.p-dialog-content {
+  padding: 15px;
+}
+
 
 .toolbar {
   display: flex;
@@ -28,7 +55,7 @@ body {
 }
 .stat {
   padding: 0px;
-  
+
   background: white;
   border-radius: 12px;
   box-shadow: 0 2px 12px #1f293710;
@@ -36,18 +63,7 @@ body {
 .muted {
   color: #64748b;
 }
-.login-wrap {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-}
-.login-card {
-  width: min(420px, 92vw);
-  padding: 2rem;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 8px 40px #0f172a18;
-}
+
 .actions {
   display: flex;
   gap: 0.5rem;
@@ -68,15 +84,104 @@ tr > td {
   padding: 2px 2px;
 }
 
-
 .button-group {
-    display: flex;
-    width: 100%;
-    gap: 8px;
+  display: flex;
+  width: 100%;
+  gap: 8px;
 }
 
 .button-group button {
-    flex: 1;
-    height: 100%;
-    width: 50%;
+  flex: 1;
+  height: 100%;
+  width: 50%;
 }
+
+.form-label{
+  color: rgb(0, 155, 167);
+  padding-bottom: 0px !important;
+  margin-bottom: 0px;
+}
+
+.p-toast {
+  margin-top: 60px !important;
+ 
+  min-width: 400px;
+  margin-right: 12px !important;
+   margin-bottom: 12px !important;
+}
+
+.p-toast .p-toast-message-content {
+  padding: 12px 16px !important;
+}
+
+.p-toast p-toastitem + p-toastitem {
+  margin-top: 12px !important;
+}
+
+.p-toast .p-toast-message .p-toast-icon-close {
+  color: inherit !important;
+  background-color: transparent !important;
+  border: 0;
+  box-shadow: none;
+  border-radius: 50%;
+}
+
+.p-toast .p-toast-message .p-toast-icon-close:hover {
+  background-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+.p-toast .p-toast-message .p-toast-icon-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.p-toast .toast-error-style .p-toast-icon-close,
+.p-toast .toast-success-style .p-toast-icon-close,
+.p-toast .toast-warning-style .p-toast-icon-close {
+  color: #fff !important;
+}
+
+.p-toast .toast-error-style .p-toast-icon-close:hover,
+.p-toast .toast-success-style .p-toast-icon-close:hover,
+.p-toast .toast-warning-style .p-toast-icon-close:hover {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.p-toast .toast-info-style .p-toast-icon-close {
+  color: #111 !important;
+}
+
+.toast-error-style {
+    background-color: rgb(187, 21, 21);
+    border-radius: 5px;
+    max-width: 100%;
+    word-wrap: break-word !important;
+    /* Break long words/URLs */
+    overflow-wrap: break-word !important;
+    padding-bottom: 12px !important;
+    color: white;
+}
+
+.toast-success-style {
+    background-color: green;
+    padding-bottom: 12px !important;
+    border-radius: 5px;
+    color: white;
+}
+
+.toast-warning-style {
+    padding-bottom: 12px !important;
+    background-color: rgb(212, 111, 43);
+    border-radius: 5px;
+    color: white;
+}
+
+
+.toast-info-style {
+    background-color: rgb(228, 212, 72);
+    border-radius: 5px;
+    color: rgb(7, 1, 1);
+    padding-bottom: 12px !important;
+
+}
+

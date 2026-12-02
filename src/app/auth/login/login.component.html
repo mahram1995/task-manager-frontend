@@ -5,12 +5,14 @@
 
         <!-- Left information section -->
         <div class="login-info">
-            <div class="brand">
-                <i class="pi pi-check-square"></i>
-                <span>TaskFlow</span>
-            </div>
+
 
             <div class="welcome-content">
+                <div class="brand">
+                    <i class="pi pi-check-square"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <br>
                 <h1>Manage Your Work.<br>
                     Achieve More.</h1>
 
@@ -33,21 +35,17 @@
                         <span>Meet Your Deadlines</span>
                     </div>
                 </div>
+                <br>
+                <div class="copyright">
+                    © 2026 Daily Task Management
+                </div>
             </div>
 
-            <div class="copyright">
-                © 2026 Daily Task Management
-            </div>
         </div>
 
         <!-- Login section -->
         <div class="login-card">
-
-            <div class="mobile-brand">
-                <i class="pi pi-check-square"></i>
-                TaskFlow
-            </div>
-
+           
             <div class="login-heading">
                 <h2>Welcome Back!</h2>
                 <p>Sign in to continue to your workspace.</p>
@@ -57,14 +55,11 @@
 
                 <!-- Username -->
                 <div class="field">
-                    <label>Username</label>
-
                     <span class="p-input-icon-left input-wrapper">
                         <i class="pi pi-user"></i>
                         <input pInputText formControlName="userName" placeholder="Enter your username"
                             autocomplete="username">
                     </span>
-
                     <small class="error-text" *ngIf="form.controls.userName.touched &&
                         form.controls.userName.invalid">
                         Username is required
@@ -73,19 +68,14 @@
 
                 <!-- Password -->
                 <div class="field">
-                    <label>Password</label>
-
                     <div class="password-wrapper">
                         <i class="pi pi-lock"></i>
-
-                        <input pInputText [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                        <input  pInputText [type]="showPassword ? 'text' : 'password'" formControlName="password"
                             placeholder="Enter your password" autocomplete="current-password">
-
                         <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" class="password-toggle"
                             (click)="showPassword = !showPassword">
                         </i>
                     </div>
-
                     <small class="error-text" *ngIf="form.controls.password.touched &&
                         form.controls.password.invalid">
                         Password is required

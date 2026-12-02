@@ -54,7 +54,7 @@ export class SidebarComponent {
         {
           label: "Members",
           icon: "circle-fill",
-          route: "/team/members",
+          route: "/user/list",
         },
         {
           label: "Assignments",

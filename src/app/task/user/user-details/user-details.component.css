@@ -1,0 +1,168 @@
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-heading h2 {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.user-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.user-data {
+  min-width: 0;
+}
+
+.status-row {
+  margin-bottom: 0.75rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-badge.status-inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.details-table td {
+  border: 1px solid #d1d5db;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.details-table td b {
+  display: inline-block;
+  width: 140px;
+  font-weight: 600;
+}
+
+.details-table .colon {
+  display: inline-block;
+  width: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.details-table td span:last-child {
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.details-table tbody tr:nth-child(odd) {
+  background-color: #fff;
+}
+
+.details-table tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+.status-note {
+  margin-top: 1rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.user-photo-panel {
+  width: 180px;
+  height: 200px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.user-photo,
+.user-photo-placeholder {
+  display: grid;
+  width: 180px;
+  height: 200px;
+}
+
+.user-photo {
+  object-fit: cover;
+}
+
+.user-photo-placeholder {
+  place-items: center;
+  color: #475569;
+  font-size: 14px;
+}
+
+.temporary-password-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.temporary-password-form input,
+.temporary-password-form textarea {
+  width: 100%;
+}
+
+.temporary-password-form textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.6rem;
+  resize: vertical;
+  font: inherit;
+}
+
+.form-error {
+  color: #dc2626;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .user-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .user-photo-panel {
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .details-table td b {
+    width: 120px;
+  }
+}

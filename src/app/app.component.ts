@@ -8,7 +8,7 @@ import { AuthService } from "./core/services/auth.service";
   styleUrls: ["./app.component.css"],
 })
 export class AppComponent {
-  isSidebarOpen = false;
+  isSidebarOpen = true;
 
   constructor(
     private router: Router,

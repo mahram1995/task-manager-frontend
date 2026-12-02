@@ -9,6 +9,10 @@ export class AuthGuard implements CanActivate {
   ) {}
  canActivate(): boolean {
     if (this.auth.isTokenValid()) {
+      if (this.auth.mustChangePassword) {
+        this.router.navigate(["/login/change-password"]);
+        return false;
+      }
       return true;
     }
 

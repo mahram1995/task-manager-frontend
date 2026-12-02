@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { Task } from "../../core/models";
 import { TaskService } from "../service/task.service";
@@ -7,7 +7,7 @@ import { TaskService } from "../service/task.service";
   templateUrl: "./dashboard.component.html",
   styleUrls: ["./dashboard.component.css"],
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
   tasks: Task[] = [];
   total = 0;
   pending = 0;
@@ -16,13 +16,23 @@ export class DashboardComponent implements OnInit {
   delayed = 0;
   high = 0;
   urlSearchMap: Map<string, any> = new Map();
-
+  private refreshInterval: any;
   constructor(
     private taskService: TaskService,
     private router: Router,
   ) {}
   ngOnInit() {
     this.fetchTask();
+
+    this.refreshInterval = setInterval(() => {
+      this.fetchTask();
+    }, 15000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.refreshInterval) {
+      clearInterval(this.refreshInterval);
+    }
   }
 
   fetchTask() {
@@ -44,5 +54,4 @@ export class DashboardComponent implements OnInit {
       ).length;
     });
   }
-
 }

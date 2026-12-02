@@ -5,7 +5,7 @@
 </ng-container>
 
 <main [class.main-content]="auth.loggedIn" [class.sidebar-open]="auth.loggedIn && isSidebarOpen">
-  <!-- <p-toast [style]="{ 'margin-top': '70px', 'width':'350px','color':'black', 'white-space': 'pre-line'}"></p-toast> -->
+  <p-toast [style]="{ 'margin-top': '70px', 'width':'350px','color':'black', 'white-space': 'pre-line'}"></p-toast>
 
   <router-outlet></router-outlet>
 </main>

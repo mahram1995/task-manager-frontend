@@ -1,0 +1,171 @@
+<div class="page ">
+    <div class="stats" style="margin-bottom:20px ; height: 25px ; padding-right: 13px;">
+        <div class="stat">
+            <select [(ngModel)]="filters.userCategory">
+                <option *ngFor="let item of userCategory" [value]="item.value">
+                    {{ item.label }}
+                </option>
+            </select>
+        </div>
+        <div class="stat"><input pInputText placeholder="task name" [(ngModel)]="filters.userName"></div>
+        <div class="stat"><input pInputText placeholder="developer" [(ngModel)]="filters.email"></div>
+        <div class="stat"><input pInputText placeholder="Suport MITS" [(ngModel)]="filters.mobileNo"></div>
+        <div class="stat button-group">
+            <button pButton label="Filter" (click)="search()"></button>
+            <button pButton label="Add" (click)="create()"></button>
+            <button pButton label="Refresh" (click)="refresh()"></button>
+        </div>
+    </div>
+
+    <p-table [value]="rows" [tableStyle]="{'min-width':'65rem'}"><ng-template pTemplate="header">
+            <tr>
+                <th style="width:60px;">ID</th>
+                <th>User Name</th>
+                <th>Category</th>
+                <th>Email</th>
+                <th>Mobile Number</th>
+                <th>Photo</th>
+                <th style="width:120px;">View</th>
+            </tr>
+        </ng-template><ng-template pTemplate="body" let-t>
+            <tr>
+                <td>{{t.id}}</td>
+                <td>{{t.userName}}</td>
+                <td>{{t.category}}</td>
+                <td>{{t.email}}</td>
+                <td>{{t.mobileNo}}</td>
+                <td>
+                    <img *ngIf="t.userPhotoUrl" [src]="t.userPhotoUrl"
+                        [alt]="t.userName + ' photo'"
+                        class="user-photo" width="40" height="40">
+                </td>
+
+                <td>
+                    <div class="actions">
+                        <button pButton icon="pi pi-eye" size="small" severity="primary" pTooltip="View"
+                            (click)="details(t)"></button>
+                        <button pButton icon="pi pi-pencil" size="small" severity="secondary" pTooltip="Edit"
+                            (click)="edit(t)"></button>
+
+                    </div>
+                </td>
+            </tr>
+        </ng-template><ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="7">No tasks found.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <div class="toolbar" style="margin-top:1rem"><span>{{total}} task(s) · Page {{page+1}} of {{totalPages}}</span>
+        <div class="actions"><button pButton label="Previous" severity="secondary" [disabled]="page===0"
+                (click)="next(-1)"></button><button pButton label="Next" severity="secondary"
+                [disabled]="(page+1)*size>=total" (click)="next(1)"></button></div>
+    </div>
+
+
+    <p-dialog [header]="isEditMode ? 'Edit Member' : 'Create New Member'"
+    [(visible)]="showUserCreateForm"
+    [modal]="true"
+    styleClass="user-create-dialog"
+    [style]="{ width: '500px' }"
+    [closable]="true"
+    [resizable]="false"
+    [draggable]="false">
+        <form [formGroup]="userForm" (ngSubmit)="save()">
+            <input type="hidden" formControlName="id">
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="userName" class="form-label">Member Name *</label>
+                    <input id="userName" pInputText formControlName="userName" class="w-100">
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['userName'].touched && userForm.controls['userName'].hasError('required')">
+                        Member name is required.
+                    </small>
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['userName'].touched && userForm.controls['userName'].hasError('pattern')">
+                        Member name cannot contain spaces.
+                    </small>
+                </div>
+
+                <div class="col-12">
+                    <label for="email" class="form-label">Email *</label>
+                    <input id="email" type="email" pInputText formControlName="email" class="w-100">
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['email'].touched && userForm.controls['email'].hasError('required')">
+                        Email is required.
+                    </small>
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['email'].touched && userForm.controls['email'].hasError('email')">
+                        Enter a valid email address.
+                    </small>
+                </div>
+
+                <div class="col-12" *ngIf="!isEditMode">
+                    <label for="password" class="form-label">Password *</label>
+                    <input id="password" type="password" pInputText formControlName="password" class="w-100">
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['password'].touched && userForm.controls['password'].hasError('required')">
+                        Password is required.
+                    </small>
+                </div>
+
+                <div class="col-12">
+                    <label for="category" class="form-label">User Type</label>
+                    <select id="category" formControlName="category" class="form-select">
+                        <option *ngFor="let item of userCategory" [value]="item.value">
+                            {{ item.label }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="mobileNo" class="form-label">Mobile Number *</label>
+                    <input id="mobileNo" type="tel" inputmode="numeric" maxlength="11" pInputText
+                        formControlName="mobileNo" class="w-100">
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['mobileNo'].touched && userForm.controls['mobileNo'].hasError('required')">
+                        Mobile number is required.
+                    </small>
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['mobileNo'].touched && userForm.controls['mobileNo'].hasError('pattern')">
+                        Mobile number must be exactly 11 digits.
+                    </small>
+                </div>
+
+                <div class="col-12">
+                    <label for="userPhoto" class="form-label">Photo</label>
+                    <input #userPhotoInput id="userPhoto" type="file" accept="image/*" class="form-control"
+                        (change)="onUserPhotoChange($event)">
+                    <small *ngIf="userForm.controls['userPhotoName'].value">
+                        Photo: {{ userForm.controls['userPhotoName'].value }}
+                    </small>
+                    <small *ngIf="isEditMode && userPhotoPreview && !userForm.controls['userPhotoName'].value">
+                        Existing photo filename is unavailable.
+                    </small>
+                    <img *ngIf="userPhotoPreview" [src]="userPhotoPreview" alt="User photo preview"
+                        class="user-photo-preview">
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['userPhoto'].touched && userForm.controls['userPhoto'].hasError('imageType')">
+                        Please select an image file.
+                    </small>
+                    <small class="text-danger"
+                        *ngIf="userForm.controls['userPhoto'].touched && userForm.controls['userPhoto'].hasError('imageSize')">
+                        Selected image is
+                        {{ userForm.controls['userPhoto'].getError('imageSize')?.actualSizeKb | number:'1.0-2' }} KB.
+                        Choose an image between 100 KB and 300 KB.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button pButton type="button" label="Cancel" severity="secondary"
+                    (click)="showUserCreateForm = false"></button>
+                <button pButton type="submit" [label]="isEditMode ? 'Update' : 'Save'"></button>
+            </div>
+        </form>
+
+    </p-dialog>
+
+    
+</div>
