@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
 
 import { Note, Page, Task } from "../../core/models";
-import { BaseService, PathParameters } from "../../core/services/base.service";
+import { BaseService } from "../../core/services/base.service";
 import { HttpService } from "../../core/services/http.service";
 import { Observable } from "rxjs";
 import { Environment } from "../../core/environment/environment";
@@ -68,9 +68,11 @@ export class UserService extends BaseService {
     return this.http.post(RESET_PASSWORD, { token, password });
   }
 
-  public getImageByUserName(pathParameters: PathParameters): Observable<any> {
-    let option = this.create(FETCH_IMAGE_BY_NAME, pathParameters);
-    return this.http.get(option);
+  public getImageByUserName(userName: string): Observable<ArrayBuffer> {
+    const url = this.create(FETCH_IMAGE_BY_NAME, {
+      userName: encodeURIComponent(userName),
+    });
+    return this.http.get(url, { responseType: "arraybuffer" });
   }
 
   public createUser(

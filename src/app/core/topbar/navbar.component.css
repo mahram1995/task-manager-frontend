@@ -35,9 +35,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
- 
   font-size: 14px;
   font-weight: 600;
+}
+
+.user-photo,
+.user-photo-fallback {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+}
+
+.user-photo {
+  object-fit: cover;
+}
+
+.user-photo-fallback {
+  display: grid;
+  place-items: center;
+  background: #e2e8f0;
+  color: #475569;
 }
 
 .logout-btn {

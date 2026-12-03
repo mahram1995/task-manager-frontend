@@ -19,9 +19,9 @@ body {
 .p-dialog-header,
 .p-dialog-content,
 .p-dialog-footer {
-  background-color:WHITE !important;
+  background-color: WHITE !important;
 }
-.p-dialog-header{
+.p-dialog-header {
   padding: 10px 15px;
 }
 
@@ -38,7 +38,6 @@ body {
 .p-dialog-content {
   padding: 15px;
 }
-
 
 .toolbar {
   display: flex;
@@ -96,7 +95,7 @@ tr > td {
   width: 50%;
 }
 
-.form-label{
+.form-label {
   color: rgb(0, 155, 167);
   padding-bottom: 0px !important;
   margin-bottom: 0px;
@@ -104,10 +103,10 @@ tr > td {
 
 .p-toast {
   margin-top: 60px !important;
- 
+
   min-width: 400px;
   margin-right: 12px !important;
-   margin-bottom: 12px !important;
+  margin-bottom: 12px !important;
 }
 
 .p-toast .p-toast-message-content {
@@ -152,36 +151,36 @@ tr > td {
 }
 
 .toast-error-style {
-    background-color: rgb(187, 21, 21);
-    border-radius: 5px;
-    max-width: 100%;
-    word-wrap: break-word !important;
-    /* Break long words/URLs */
-    overflow-wrap: break-word !important;
-    padding-bottom: 12px !important;
-    color: white;
+  background-color: rgb(187, 21, 21);
+  border-radius: 5px;
+  max-width: 100%;
+  word-wrap: break-word !important;
+  /* Break long words/URLs */
+  overflow-wrap: break-word !important;
+  padding-bottom: 12px !important;
+  color: white;
+  margin-bottom: 12px !important;
 }
 
 .toast-success-style {
-    background-color: green;
-    padding-bottom: 12px !important;
-    border-radius: 5px;
-    color: white;
+  background-color: green;
+  padding-bottom: 12px !important;
+  border-radius: 5px;
+  color: white;
+  margin-bottom: 12px !important;
 }
 
 .toast-warning-style {
-    padding-bottom: 12px !important;
-    background-color: rgb(212, 111, 43);
-    border-radius: 5px;
-    color: white;
+  padding-bottom: 12px !important;
+  background-color: rgb(212, 111, 43);
+  border-radius: 5px;
+  color: white;
+  margin-bottom: 12px !important;
 }
-
 
 .toast-info-style {
-    background-color: rgb(228, 212, 72);
-    border-radius: 5px;
-    color: rgb(7, 1, 1);
-    padding-bottom: 12px !important;
-
+  background-color: rgb(228, 212, 72);
+  border-radius: 5px;
+  color: rgb(7, 1, 1);
+  padding-bottom: 12px !important;
 }
-

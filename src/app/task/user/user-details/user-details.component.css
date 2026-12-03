@@ -106,7 +106,8 @@
 }
 
 .user-photo {
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .user-photo-placeholder {

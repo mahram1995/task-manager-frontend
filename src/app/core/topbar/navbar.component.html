@@ -13,7 +13,11 @@
             <span>{{ currentDateTime }}</span>
         </div>
         <span class="user-name">
-            <i class="pi pi-user"></i>
+            <img *ngIf="userPhotoUrl; else userPhotoFallback" [src]="userPhotoUrl" [alt]="userName + ' photo'"
+                class="user-photo">
+            <ng-template #userPhotoFallback>
+                <i class="pi pi-user user-photo-fallback"></i>
+            </ng-template>
             {{ userName }}
         </span>
 
