@@ -1,14 +1,4 @@
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
 
-.page-heading h2 {
-  margin: 0;
-}
 
 .header-actions {
   display: flex;
@@ -146,10 +136,7 @@
 }
 
 @media (max-width: 700px) {
-  .page-heading {
-    align-items: flex-start;
-  }
-
+  
   .header-actions {
     gap: 0.35rem;
   }

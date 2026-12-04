@@ -1,18 +1,23 @@
 <div class="page" *ngIf="user as userInfo">
-    <div class="page-heading">
-        <h2>User Details</h2>
-        <div class="header-actions">
-            <button pButton type="button" label="Password Reset" icon="pi pi-key" severity="info"
-                (click)="sendPasswordReset()"></button>
-            <ng-container *ngIf="canManageUser">
-                <button pButton type="button" [label]="userInfo.active ? 'Disable' : 'Activate'"
-                    [icon]="userInfo.active ? 'pi pi-ban' : 'pi pi-check'"
-                    [severity]="userInfo.active ? 'danger' : 'success'" (click)="toggleActive()"></button>
-            </ng-container>
-            <button pButton type="button" label="Back to Users" icon="pi pi-arrow-left" severity="secondary"
-                (click)="back()"></button>
+    <div style="margin-bottom: 5px;">
+        <div style="padding: 0px 10px 0px 10px;">
+            <div style="float:left ; margin: 0px; padding: 0px; ">
+                <p class="app-page-header">User Details</p>
+            </div>
+            <div class="app-button-group">
+                <button pButton type="button" (click)="sendPasswordReset()"><i class="pi pi-key"></i>Password
+                    Reset</button>
+                <button pButton type="button" (click)="toggleActive()"><i
+                        [class]="userInfo.active ? 'pi pi-ban' : 'pi pi-check'"></i>{{userInfo.active ? 'Disable' :
+                    'Activate'}}</button>
+                <button pButton type="button" severity="secondary" (click)="back()"><i
+                        class="pi pi-arrow-left"></i>Back</button>
+            </div>
         </div>
+        <div class="clear-fix"></div>
+        <hr style="margin: 0px; padding: 0px; width: 100%;">
     </div>
+
 
     <div class="user-layout">
         <section class="user-data">
@@ -51,8 +56,8 @@
     </div>
 </div>
 
-<p-dialog header="Set Temporary Password" [(visible)]="resetDialogVisible" [modal]="true"
-    [draggable]="false" [resizable]="false" [style]="{ width: 'min(28rem, 92vw)' }">
+<p-dialog header="Set Temporary Password" [(visible)]="resetDialogVisible" [modal]="true" [draggable]="false"
+    [resizable]="false" [style]="{ width: 'min(28rem, 92vw)' }">
     <form [formGroup]="temporaryPasswordForm" (ngSubmit)="setTemporaryPassword()" class="temporary-password-form">
         <label for="temporaryPassword">Temporary password</label>
         <input id="temporaryPassword" pInputText type="password" formControlName="temporaryPassword"

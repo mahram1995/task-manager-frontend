@@ -8,6 +8,7 @@ import {
 import { Router } from "@angular/router";
 import {
   USER_CATEGORY,
+  USER_STATUS,
   UserInfo,
   UserPayload,
 } from "../../service/task.domain";
@@ -34,6 +35,7 @@ export class UserListComponent extends FormBaseComponent implements OnInit {
   private userPhotoInput?: ElementRef<HTMLInputElement>;
 
   userCategory = USER_CATEGORY;
+  userStatus = USER_STATUS;
   showUserCreateForm = false;
   isEditMode = false;
   userPhotoPreview: string | null = null;
@@ -49,6 +51,7 @@ export class UserListComponent extends FormBaseComponent implements OnInit {
     email: "",
     mobileNo: "",
     category: "",
+    active: null,
   };
   required_field: any = {
     userName: "User Name",
@@ -245,12 +248,16 @@ export class UserListComponent extends FormBaseComponent implements OnInit {
     return `data:${imageType};base64,${userPhoto}`;
   }
 
+    back(): void {
+    this.router.navigate(["/user/list"]);
+  }
   refresh() {
     this.filters = {
       userName: "",
       email: "",
       mobileNo: "",
       category: "",
+      active: null,
     };
     this.urlSearchMap = new Map();
     this.fetchUsers(null);

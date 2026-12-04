@@ -34,6 +34,10 @@ export const USER_CATEGORY: SelectOption[] = [
   { label: "PRODUCT_OWNER", value: "PRODUCT_OWNER" },
   { label: "VIEWER", value: "VIEWER" }
 ];
+export const USER_STATUS: SelectOption[] = [
+  { label: "Active", value: "true" },
+  { label: "Inactive", value: "false" }
+];
 
 export const TASK_LIST_DATA = {
   CLIENT: [

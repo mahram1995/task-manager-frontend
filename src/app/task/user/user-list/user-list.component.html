@@ -1,19 +1,36 @@
 <div class="page ">
+        <div style="margin-bottom: 5px;">
+        <div style="padding: 0px 10px 0px 10px;">
+            <div style="float:left ; margin: 0px; padding: 0px; ">
+                <p class="app-page-header">Member List</p>
+            </div>
+            <div class="app-button-group">
+                <!-- <button pButton (click)="search()"><i class="pi pi-search"></i>search</button> -->
+                <button pButton (click)="create()"><i class="pi pi-plus"></i>Add</button>
+                <button pButton (click)="refresh()"><i class="pi pi-refresh"></i>Refresh</button>
+                <button pButton type="button" severity="secondary" (click)="back()"><i
+                        class="pi pi-arrow-left"></i>Back</button>
+            </div>
+        </div>
+        <div class="clear-fix"></div>
+        <hr style="margin: 0px; padding: 0px; width: 100%;">
+    </div>
+
     <div class="stats" style="margin-bottom:20px ; height: 25px ; padding-right: 13px;">
         <div class="stat">
-            <select [(ngModel)]="filters.userCategory">
-                <option *ngFor="let item of userCategory" [value]="item.value">
-                    {{ item.label }}
-                </option>
-            </select>
+             <p-dropdown [(ngModel)]="filters.userCategory" [options]="userCategory" optionLabel="label"
+               optionValue="value" placeholder="User Category"></p-dropdown>
+            
         </div>
-        <div class="stat"><input pInputText placeholder="task name" [(ngModel)]="filters.userName"></div>
-        <div class="stat"><input pInputText placeholder="developer" [(ngModel)]="filters.email"></div>
-        <div class="stat"><input pInputText placeholder="Suport MITS" [(ngModel)]="filters.mobileNo"></div>
+        <div class="stat"><input pInputText placeholder="member name" [(ngModel)]="filters.userName"></div>
+        <div class="stat"><input pInputText placeholder="email" [(ngModel)]="filters.email"></div>
+        <div class="stat"><input pInputText placeholder="mobile number" [(ngModel)]="filters.mobileNo"></div>
+        <div class="stat">
+            <p-dropdown [(ngModel)]="filters.active" [options]="userStatus" optionLabel="label"
+               optionValue="value" placeholder="User Status"></p-dropdown>
+        </div>
         <div class="stat button-group">
-            <button pButton label="Filter" (click)="search()"></button>
-            <button pButton label="Add" (click)="create()"></button>
-            <button pButton label="Refresh" (click)="refresh()"></button>
+            <button pButton class="app-button" (click)="search()"><i class="pi pi-search"></i>search</button>
         </div>
     </div>
 

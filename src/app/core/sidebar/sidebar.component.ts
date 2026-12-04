@@ -37,7 +37,7 @@ export class SidebarComponent {
          {
           label: "Sprint Task",
           icon: "circle-fill",
-          route: "/tasks",
+          route: "/sprint-tasks",
         },
         {
           label: "My Tasks",

@@ -184,3 +184,110 @@ tr > td {
   color: rgb(7, 1, 1);
   padding-bottom: 12px !important;
 }
+
+.app-page-header {
+  font-size: 17px;
+  font-weight: bold;
+  padding-bottom: 0px;
+  color: rgb(6, 122, 113);
+  margin: 0px;
+  transform: translate(0, 3px);
+
+  /* transition: all 0.2s ease-out; */
+}
+
+.app-button-group {
+  text-align: right;
+  margin-bottom: 3px;
+}
+.app-button-group button i {
+  padding-right: 3px;
+  font-size: 10px;
+}
+
+.app-button-group button {
+  height: 27px;
+  font-size: 13px;
+  text-align: right;
+  background-color: #108a7d;
+  margin-left: 2px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  padding-left: 14px;
+  padding-bottom: 3px;
+  padding-right: 14px;
+}
+
+.app-button-group button:hover {
+  background-color: #0ec2b0;
+}
+
+.app-button {
+  height: 27px;
+  font-size: 12px;
+  text-align: center;
+  background-color: #108a7d;
+  margin: 2px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.app-button i {
+  padding-right: 3px;
+  font-size: 10px;
+}
+.app-button:hover {
+  background-color: #1ae4d0;
+}
+
+p-dropdown {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+
+.p-dropdown {
+  display: flex;
+  width: 100% !important;
+  height: 30px;
+  align-items: center;
+ 
+  padding: 5px !important;
+}
+
+.p-dropdown .p-component .app-button-group {
+ border-radius: 0px !important;
+}
+.p-dropdown-panel {
+  background-color: #ffffff;
+  color: #1f2937;
+
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 15%);
+}
+
+.p-dropdown-panel .p-dropdown-items {
+  background-color: #ffffff;
+  padding: 5px !important;
+}
+
+.p-dropdown-panel .p-dropdown-item {
+  background-color: #ffffff;
+
+  color: #1f2937;
+}
+
+.p-dropdown-panel .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+  background-color: #f1f5f9;
+  color: #1f2937;
+}
+
+.p-dropdown-panel .p-dropdown-item.p-highlight {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}

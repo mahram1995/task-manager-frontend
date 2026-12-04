@@ -16,6 +16,7 @@
   border-radius: 6px;
   background: white;
 }
+
 tr,
 th {
   font-size: 15px;
@@ -62,5 +63,8 @@ p-table tr:nth-child(odd) {
 
 p-table tr:nth-child(even) {
   background-color: #eaeff5;
+}
+p-dropdown{
+  font-size: 14px !important;
 }
 

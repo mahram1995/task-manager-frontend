@@ -59,6 +59,9 @@ export class TaskListComponent implements OnInit, OnDestroy {
       this.totalPages = data.totalPages;
     });
   }
+    back(): void {
+    this.router.navigate(["/user/list"]);
+  }
 
   refresh() {
     this.filters = {
