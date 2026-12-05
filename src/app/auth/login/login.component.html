@@ -45,7 +45,7 @@
 
         <!-- Login section -->
         <div class="login-card">
-           
+
             <div class="login-heading">
                 <h2>Welcome Back!</h2>
                 <p>Sign in to continue to your workspace.</p>
@@ -65,13 +65,13 @@
                         Username is required
                     </small>
                 </div>
-                
+
 
                 <!-- Password -->
                 <div class="field">
                     <div class="password-wrapper">
                         <i class="pi pi-lock"></i>
-                        <input  pInputText [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                        <input pInputText [type]="showPassword ? 'text' : 'password'" formControlName="password"
                             placeholder="Enter your password" autocomplete="current-password">
                         <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" class="password-toggle"
                             (click)="showPassword = !showPassword">
@@ -106,7 +106,7 @@
 <!-- Password Reset Dialog -->
 
 <p-dialog header=" " [(visible)]="resetDialogVisible" [modal]="true" [draggable]="true" [resizable]="true"
-    [closable]="false" [style]="{ width: '440px', maxWidth: '95vw' }" styleClass="modern-reset-dialog">
+    [closable]="true" [style]="{ width: '440px', maxWidth: '95vw' }" styleClass="modern-reset-dialog">
 
     <div class="reset-content">
 
@@ -171,19 +171,17 @@
         </div>
 
         <!-- Submit -->
-        <button pButton type="button" class="reset-submit-button" [disabled]="resetLoading" (click)="sendResetCode()">
+        <button pButton type="button" style="width: 100%; text-align: center;" class="app-button" [disabled]="resetLoading"
+            (click)="sendResetCode()">
 
             <i [class]="resetLoading
                     ? 'pi pi-spin pi-spinner'
                     : 'pi pi-send'">
             </i>
 
-            <span>
-                {{ resetLoading
-                ? 'Sending...'
-                : 'Send Verification Code' }}
-            </span>
-
+            {{ resetLoading
+            ? 'Sending...'
+            : 'Send Verification Code' }}
         </button>
 
         <!-- Footer -->
@@ -192,11 +190,7 @@
             Your account security is our priority
         </div>
         <br>
-        <div class="dialog-header">
-            <button type="button" (click)="clossResetDialog()">
-                <i class="pi pi-times"></i>
-            </button>
-        </div>
+
     </div>
 
 </p-dialog>

@@ -10,6 +10,10 @@ import { AuthService } from "./core/services/auth.service";
 export class AppComponent {
   isSidebarOpen = true;
 
+  get showAppShell(): boolean {
+    return this.auth.loggedIn && !this.auth.mustChangePassword;
+  }
+
   constructor(
     private router: Router,
     private routeHistory: RouteHistoryService,

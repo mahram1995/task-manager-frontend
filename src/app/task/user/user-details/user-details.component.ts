@@ -19,7 +19,7 @@ export class UserDetailsComponent implements OnInit {
   temporaryPasswordForm = this.fb.group({
     temporaryPassword: [
       "",
-      [Validators.required, Validators.minLength(8), Validators.maxLength(100)],
+      [Validators.required, Validators.minLength(1), Validators.maxLength(100)],
     ],
     reason: [
       "",

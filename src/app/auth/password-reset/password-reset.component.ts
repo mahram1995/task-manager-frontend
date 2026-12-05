@@ -15,7 +15,7 @@ export class PasswordResetComponent implements OnInit {
   submitting = false;
 
   form = this.fb.group({
-    password: ["", [Validators.required, Validators.minLength(8)]],
+    password: ["", [Validators.required]],
     confirmPassword: ["", Validators.required],
   });
 

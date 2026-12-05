@@ -13,8 +13,6 @@ import { AuthService } from '../services/auth.service';
 
 
 @Injectable()
-@Injectable()
-@Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
 
     constructor(

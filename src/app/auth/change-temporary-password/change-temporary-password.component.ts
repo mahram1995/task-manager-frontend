@@ -15,7 +15,7 @@ export class ChangeTemporaryPasswordComponent {
   passwordMismatch = false;
 
   form = this.fb.group({
-    password: ["", [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
+    password: ["", [Validators.required, Validators.minLength(1), Validators.maxLength(100)]],
     confirmPassword: ["", Validators.required],
   });
 

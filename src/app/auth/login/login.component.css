@@ -286,13 +286,10 @@
 
 /* Main Content */
 .reset-content {
-  color: white;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(120deg, #233649, #344f68, #426782);
-  color: #ffffff;
-  padding: 40px 40px 10px 40px;
+  padding: 0px 40px 10px 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -300,8 +297,8 @@
 
 /* Icon */
 .reset-icon {
-  width: 75px;
-  height: 75px;
+  width: 50px;
+  height: 50px;
   border-radius: 22px;
 
   display: flex;
@@ -321,18 +318,15 @@
 .reset-heading {
   text-align: center;
   margin-bottom: 28px;
-  color: white;
 }
 
 .reset-heading h2 {
-  color: white;
   font-size: 25px;
   font-weight: 750;
   margin: 0 0 10px;
 }
 
 .reset-heading p {
-  color: white;
   font-size: 13px;
   line-height: 1.7;
   margin: 0;
@@ -350,7 +344,6 @@
 .reset-field label {
   font-size: 13px;
   font-weight: 650;
-  color: white;
 }
 
 /* Reset Method */
@@ -371,7 +364,6 @@
 .reset-method-selector .p-button.p-highlight {
   background: #2563eb;
   border-color: #2563eb;
-  color: white;
 }
 
 /* Input */
@@ -385,7 +377,6 @@
   position: absolute;
   left: 15px;
   z-index: 1;
-  color: white;
   font-size: 16px;
 }
 
@@ -393,10 +384,8 @@
   width: 100%;
   height: 49px;
   padding-left: 43px !important;
-
   border: 1px solid #dbe3ef !important;
   border-radius: 10px !important;
-
   background: #f8fafc !important;
   font-size: 13px;
 }
@@ -416,7 +405,7 @@
 .reset-method-label {
   font-size: 14px;
   font-weight: 600;
-  color: #344054;
+  color: #023ca0;
 }
 
 :host ::ng-deep .reset-method-selector {
@@ -462,28 +451,6 @@
   font-size: 16px;
 }
 
-/* Submit Button */
-.reset-submit-button {
-  width: 100%;
-  height: 49px;
-  margin-top: 5px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  background: linear-gradient(120deg, #2563eb, #1d4ed8) !important;
-
-  border: none !important;
-  border-radius: 10px !important;
-
-  color: white !important;
-  font-size: 14px;
-  font-weight: 650;
-
-  transition: all 0.3s ease;
-}
 
 .reset-submit-button:hover:not(:disabled) {
   background: linear-gradient(120deg, #1d4ed8, #1e40af) !important;
@@ -536,9 +503,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-
-  margin-top: 23px;
-  color: white;
+  margin-top: 10px;
   font-size: 11px;
 }
 

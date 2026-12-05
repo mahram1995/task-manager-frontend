@@ -1,10 +1,10 @@
-<ng-container *ngIf="auth.loggedIn">
+<ng-container *ngIf="showAppShell">
   <app-navbar (toggleSidebar)="toggleSidebar()"></app-navbar>
 
   <app-sidebar [visible]="isSidebarOpen"></app-sidebar>
 </ng-container>
 
-<main [class.main-content]="auth.loggedIn" [class.sidebar-open]="auth.loggedIn && isSidebarOpen">
+<main [class.main-content]="showAppShell" [class.sidebar-open]="showAppShell && isSidebarOpen">
   <p-toast [style]="{ 'margin-top': '70px', 'width': '350px', 'color': 'black', 'white-space': 'pre-line' }"></p-toast>
 
   <router-outlet></router-outlet>
